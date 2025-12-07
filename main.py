@@ -41,7 +41,7 @@ def mostrar_tabla(productos_a_mostrar=None):
 
 def menu_registrar():
     """
-    Guía al usuario para ingresar los datos de un nuevo producto.
+    Guía para ingresar los datos de un nuevo producto.
     """
     
     imprimir_titulo("--- 📝 Registrar Nuevo Producto---")
@@ -60,6 +60,9 @@ def menu_registrar():
         print("❌Error al registrar el producto. Por favor, intente de nuevo.")
 
 def menu_mostrar():
+    """
+    Muestra la lista de los productos
+    """
     imprimir_titulo("Lista de Productos")
     mostrar_tabla()
 
