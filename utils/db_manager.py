@@ -10,8 +10,9 @@ INSERT INTO {TABLE_NOMBRE}
 (nombre, descripcion, cantidad, precio, categoria) VALUES (?, ?, ?, ?, ?)
 """
 
-"""inicializa base de datos""" 
+
 def inicializar_db():
+    """inicializa base de datos"""
     try:
         with conectar_db() as conn:
             cursor = conn.cursor()
@@ -27,7 +28,10 @@ def inicializar_db():
         imprimir_error(f"Ocurrió un error inesperado durante la inicialización de la base de datos: {e}")
 
 def registrar_producto(nombre, descripcion, cantidad, precio, categoria):
-    '''Registra un nuevo producto en la base de datos en el inventario.'''
+    '''Registra un nuevo producto en la base de datos en el inventario.
+    Arg:
+    nombre, descripcion, cantidad, precio, categoria de productos
+    '''
     try:
         cantidad = int(cantidad)
         precio = float(precio)
@@ -58,7 +62,7 @@ def registrar_producto(nombre, descripcion, cantidad, precio, categoria):
         return False
     
 def obtener_productos():
-    '''Consulta y devuelve todos los produco ingresados de la tabla inventario'''
+    '''Consulta y devuelve todos los productos ingresados de la tabla inventario'''
     SQL_SELECT_ALL = f"SELECT id, nombre, descripcion, cantidad, precio, categoria FROM {TABLE_NOMBRE}"
 
     try:
@@ -80,7 +84,11 @@ def obtener_productos():
         return []
     
 def buscar_producto_id(id_prod):
-    
+    """
+    Buscar producto por id
+    Arg:
+    id_prod: Numero de id de productos
+    """
     try:
         id_prod = int(id_prod)
     except ValueError:
@@ -103,6 +111,8 @@ def buscar_producto_id(id_prod):
 def buscar_producto_texto(termino):
     '''
     Busca productos por coincidencia parcial en Nombre o Categoría.
+    Arg:
+        termino: Valor para la busqueda de producto
     '''
     if not termino:
         imprimir_error("El término de busqueda no puede estar vacío.")
@@ -132,6 +142,11 @@ def buscar_producto_texto(termino):
         return []
     
 def actualizar_productos(id_prod, nombre, descripcion, cantidad, precio, categoria):
+    """
+    Actualiza los datos del producto que desea el usuario.
+    Arg:
+    id_prod, nombre, descripcion, precio, categoria 
+    """
     try:
         id_prod = int(id_prod)
         cantidad = int(cantidad)
@@ -177,6 +192,11 @@ WHERE id = ?
         return False
     
 def eliminar_producto(id_prod):
+    """
+    Elimina el producto que desea el usuario, a partir del id que debe ser numerico.
+    Arg:
+    id_prod: El valor debe ser numerico
+    """
     try:
         id_prod = int(id_prod)
     except ValueError:
@@ -198,6 +218,8 @@ def eliminar_producto(id_prod):
 def reporte_bajo_stock(limite):
     '''
     Consulta y devuelve los productos con una cantidad igual o inferior al límite especificado.
+    Arg:
+    limite: Valor que indica el usuario. Debe ser numerico
     '''
     try:
         limite = int(limite)
@@ -205,7 +227,7 @@ def reporte_bajo_stock(limite):
             imprimir_error("Validacion fallida: El limite deber ser un numero entero.")
             return []
     except ValueError:
-        imprimir_error("Validacion fallida: El limite debe ser un numero entero debe ser un numero entero valido")
+        imprimir_error("Validacion fallida: El limite debe ser un número entero valido")
         return []
 
     SQL_SELECT_BAJO_STOCK = f"""
