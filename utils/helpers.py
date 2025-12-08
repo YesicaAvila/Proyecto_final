@@ -27,6 +27,11 @@ def imprimir_aviso(mensaje):
     print(f"{Fore.YELLOW} ⚠️ AVISO:{Style.RESET_ALL} {mensaje}")
 
 def validar_input_string(prompt):
+    """
+    Valida inputs de tipo string.
+    Arg:
+        prompt: Mensaje para el usuario de que inserte un valor. El campo no puede estar vacio
+    """
     while True:
         entrada = input(prompt).strip()
 
@@ -34,8 +39,15 @@ def validar_input_string(prompt):
             print("❌ Este campo no puede estar vacío. Vuelve a intentar")
         else:
             return entrada
-        
+
 def validar_input_num(prompt, tipo=int, valor_minimo=None):
+    """
+    Valida input de tipo numerico.
+    Arg: 
+        promp: Mensaje para el usuario
+        tipo: Valor numero o float
+        valor_minimo: Valor aceptable ingresado por el usuario. Por defecto None
+    """
     while True:
         try:
             entrada = input(prompt).strip()
